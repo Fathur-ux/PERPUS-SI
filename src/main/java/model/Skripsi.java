@@ -23,5 +23,11 @@ public class Skripsi extends Koleksi {
     }
 
     @Override
+    public String getInfoTambahan() { return pembimbing; }
+
+    @Override
+    public void setInfoTambahan(String info) { this.pembimbing = info; }
+
+    @Override
     public String getJenis() { return "SKRIPSI"; }
 }

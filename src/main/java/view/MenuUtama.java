@@ -17,13 +17,16 @@ public class MenuUtama extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         JButton btnAnggota = new JButton("Data Anggota");
+        JButton btnKoleksi = new JButton("Data Koleksi");
         JButton btnKeluar = new JButton("Keluar");
 
         btnAnggota.addActionListener(e -> new FormAnggota().setVisible(true));
+        btnKoleksi.addActionListener(e -> new FormKoleksi().setVisible(true));
         btnKeluar.addActionListener(e -> System.exit(0));
 
         JPanel tombol = new JPanel(new GridLayout(0, 1, 8, 8));
         tombol.add(btnAnggota);
+        tombol.add(btnKoleksi);
         tombol.add(btnKeluar);
 
         JPanel root = new JPanel(new BorderLayout(10, 10));

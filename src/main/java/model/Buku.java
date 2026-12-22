@@ -23,5 +23,11 @@ public class Buku extends Koleksi {
     }
 
     @Override
+    public String getInfoTambahan() { return penerbit; }
+
+    @Override
+    public void setInfoTambahan(String info) { this.penerbit = info; }
+
+    @Override
     public String getJenis() { return "BUKU"; }
 }

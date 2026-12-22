@@ -44,6 +44,11 @@ public abstract class Koleksi {
 
     public abstract String getJenis();
 
+    /** Penerbit (buku) atau pembimbing (skripsi). */
+    public abstract String getInfoTambahan();
+
+    public abstract void setInfoTambahan(String info);
+
     @Override
     public String toString() {
         return getJenis() + " - " + judul + " (" + kode + ")";
