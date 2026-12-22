@@ -1,0 +1,34 @@
+erDiagram
+    PETUGAS ||--o{ PEMINJAMAN : mencatat
+    ANGGOTA ||--o{ PEMINJAMAN : meminjam
+    PEMINJAMAN ||--|{ DETAIL_PEMINJAMAN : memiliki
+    KOLEKSI ||--o{ DETAIL_PEMINJAMAN : dipinjam
+    PETUGAS { int id PK
+        string username UK
+        string password
+        string nama }
+    ANGGOTA { int id PK
+        enum jenis
+        string nama
+        string no_hp
+        string nim UK
+        string prodi
+        string nidn UK
+        string unit }
+    KOLEKSI { string kode PK
+        enum jenis
+        string judul
+        int stok
+        string penerbit
+        string pembimbing }
+    PEMINJAMAN { string no PK
+        date tanggal
+        int id_anggota FK
+        int id_petugas FK
+        enum status }
+    DETAIL_PEMINJAMAN { int id PK
+        string no_peminjaman FK
+        string kode_koleksi FK
+        int jumlah
+        date tgl_kembali
+        int denda }
