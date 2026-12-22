@@ -41,6 +41,12 @@ public abstract class Anggota {
 
     public abstract String getJenis();
 
+    /** NIM untuk mahasiswa, NIDN untuk dosen. */
+    public abstract String getNomorInduk();
+
+    /** Prodi untuk mahasiswa, unit untuk dosen. */
+    public abstract String getProdiUnit();
+
     @Override
     public String toString() {
         return getJenis() + " - " + nama;

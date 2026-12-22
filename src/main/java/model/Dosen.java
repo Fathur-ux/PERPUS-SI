@@ -37,5 +37,11 @@ public class Dosen extends Anggota {
     public int getLamaPinjam() { return 14; }
 
     @Override
+    public String getNomorInduk() { return nidn; }
+
+    @Override
+    public String getProdiUnit() { return unit; }
+
+    @Override
     public String getJenis() { return "DOSEN"; }
 }

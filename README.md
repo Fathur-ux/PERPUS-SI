@@ -2,12 +2,14 @@
 
 Java 17, Maven, MySQL 8, JDBC, Swing. Varian: Perpustakaan Prodi (digit akhir NIM 3).
 
-## Kondisi proyek: akhir Hari 1
-Setup project Maven, Class Diagram, ERD, class model (T1, D1, F1-F4). Belum ada database/GUI.
+## Kondisi proyek: akhir Hari 2
+Ditambah: script SQL 5 tabel, package berlapis, Koneksi (db.properties + dialog Pengaturan Database), Dao<T>, AnggotaDao, login, menu, CRUD Anggota dengan validasi dan pencarian.
 
 ## Cara menjalankan
-1. `mvn compile exec:java` menjalankan demo polymorphism di konsol (`Main`).
-2. Diagram: `docs/class-diagram.mmd` dan `docs/erd.mmd` (buka di mermaid.live).
+1. Pasang MySQL 8 lalu jalankan aplikasi: `mvn exec:java` (atau Run `Main.java` di VS Code).
+2. Di layar login klik "Pengaturan Database": isi host/port/user/password, "Uji Koneksi", lalu "Simpan & Setup Database" (membuat database, tabel, data contoh). Alternatif manual: `mysql -u root -p < sql/perpus_prodi.sql`.
+3. Login awal: `admin` / `admin123`.
+4. Demo konsol polymorphism: jalankan `DemoPolymorphism.java`.
 
 ## Aturan bisnis
 | Class | Batas pinjam | Lama pinjam | Denda/eksemplar/hari |

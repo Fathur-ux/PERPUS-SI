@@ -37,5 +37,11 @@ public class Mahasiswa extends Anggota {
     public int getLamaPinjam() { return 7; }
 
     @Override
+    public String getNomorInduk() { return nim; }
+
+    @Override
+    public String getProdiUnit() { return prodi; }
+
+    @Override
     public String getJenis() { return "MAHASISWA"; }
 }
