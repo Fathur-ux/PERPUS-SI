@@ -21,6 +21,13 @@ public class DetailPeminjaman {
         setJumlah(jumlah);
     }
 
+    /** Dipakai DAO saat memuat data dari database. */
+    public DetailPeminjaman(Koleksi koleksi, int jumlah, LocalDate tglKembali, int denda) {
+        this(koleksi, jumlah);
+        this.tglKembali = tglKembali;
+        this.denda = denda;
+    }
+
     public Koleksi getKoleksi() { return koleksi; }
 
     public int getJumlah() { return jumlah; }

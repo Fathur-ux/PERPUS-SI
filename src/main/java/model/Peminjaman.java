@@ -48,6 +48,21 @@ public class Peminjaman {
         details.add(new DetailPeminjaman(koleksi, jumlah));
     }
 
+    /** Overloading: menambah detail yang sudah jadi (dari database). */
+    public void tambahDetail(DetailPeminjaman detail) {
+        if (detail == null) {
+            throw new IllegalArgumentException("Detail tidak boleh null");
+        }
+        details.add(detail);
+    }
+
+    public void setStatus(String status) {
+        if (!DIPINJAM.equals(status) && !SELESAI.equals(status)) {
+            throw new IllegalArgumentException("Status tidak valid: " + status);
+        }
+        this.status = status;
+    }
+
     public int getTotalJumlah() {
         int total = 0;
         for (DetailPeminjaman d : details) {

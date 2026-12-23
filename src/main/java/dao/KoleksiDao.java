@@ -91,6 +91,37 @@ public class KoleksiDao implements Dao<Koleksi> {
         return hasil;
     }
 
+    /** Dipakai di dalam transaksi (koneksi dipinjam dari service). */
+    public Koleksi cariByKode(Connection c, String kode) throws SQLException {
+        String sql = "SELECT " + KOLOM + " FROM koleksi WHERE kode = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, kode);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? map(rs) : null;
+            }
+        }
+    }
+
+    /** Kurangi stok secara atomik; false bila stok tidak cukup. */
+    public boolean kurangiStok(Connection c, String kode, int jumlah) throws SQLException {
+        String sql = "UPDATE koleksi SET stok = stok - ? WHERE kode = ? AND stok >= ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, jumlah);
+            ps.setString(2, kode);
+            ps.setInt(3, jumlah);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public void tambahStok(Connection c, String kode, int jumlah) throws SQLException {
+        String sql = "UPDATE koleksi SET stok = stok + ? WHERE kode = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, jumlah);
+            ps.setString(2, kode);
+            ps.executeUpdate();
+        }
+    }
+
     /** Membangun objek sesuai kolom jenis; dipakai juga oleh PeminjamanDao. */
     static Koleksi map(ResultSet rs) throws SQLException {
         if ("SKRIPSI".equals(rs.getString("jenis"))) {

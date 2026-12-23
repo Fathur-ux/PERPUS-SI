@@ -2,8 +2,8 @@
 
 Java 17, Maven, MySQL 8, JDBC, Swing. Varian: Perpustakaan Prodi (digit akhir NIM 3).
 
-## Kondisi proyek: akhir Hari 3
-Ditambah: KoleksiDao, CRUD Koleksi, validasi (kode duplikat, stok), pencarian di kedua form.
+## Kondisi proyek: akhir Hari 4
+Ditambah: PeminjamanDao, PeminjamanService (batas pinjam, stok, commit/rollback), form transaksi master-detail (pinjam dan kembali, denda polimorfis).
 
 ## Cara menjalankan
 1. Pasang MySQL 8 lalu jalankan aplikasi: `mvn exec:java` (atau Run `Main.java` di VS Code).

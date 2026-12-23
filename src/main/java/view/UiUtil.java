@@ -1,5 +1,7 @@
 package view;
 
+import service.AturanBisnisException;
+
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -19,6 +21,8 @@ public final class UiUtil {
             judul = "Kesalahan Database";
         } else if (ex instanceof IllegalArgumentException) {
             judul = "Input Tidak Valid";
+        } else if (ex instanceof AturanBisnisException) {
+            judul = "Aturan Peminjaman";
         } else {
             judul = "Kesalahan";
         }
