@@ -10,6 +10,7 @@ import model.Peminjaman;
 import model.Petugas;
 import service.AturanBisnisException;
 import service.PeminjamanService;
+import util.Format;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -33,7 +34,6 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -215,18 +215,10 @@ public class FormTransaksi extends JFrame {
         }
     }
 
-    private LocalDate bacaTanggal(JTextField field) {
-        try {
-            return LocalDate.parse(field.getText().trim());
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Format tanggal harus yyyy-MM-dd, misalnya 2026-12-20");
-        }
-    }
-
     private void simpanPeminjaman() {
         try {
             Peminjaman p = service.pinjam((Anggota) cmbAnggota.getSelectedItem(), petugas,
-                    bacaTanggal(txtTanggal), new LinkedHashMap<>(jumlahDraft));
+                    UiUtil.bacaTanggal(txtTanggal), new LinkedHashMap<>(jumlahDraft));
             UiUtil.info(this, "Peminjaman " + p.getNo() + " tersimpan.\nJatuh tempo: " + p.getJatuhTempo());
             koleksiDraft.clear();
             jumlahDraft.clear();
@@ -245,13 +237,13 @@ public class FormTransaksi extends JFrame {
             return;
         }
         try {
-            Peminjaman p = service.kembalikan(daftarPinjam.get(baris).getNo(), bacaTanggal(txtTglKembali));
+            Peminjaman p = service.kembalikan(daftarPinjam.get(baris).getNo(), UiUtil.bacaTanggal(txtTglKembali));
             StringBuilder sb = new StringBuilder("Transaksi " + p.getNo() + " dikembalikan.\n\n");
             for (DetailPeminjaman d : p.getDetails()) {
-                sb.append(String.format("%s x%d : denda Rp%,d%n", d.getKoleksi().getJudul(),
-                        d.getJumlah(), d.getDenda()));
+                sb.append(String.format("%s x%d : denda %s%n", d.getKoleksi().getJudul(),
+                        d.getJumlah(), Format.rupiah(d.getDenda())));
             }
-            sb.append(String.format("%nTotal denda: Rp%,d", p.getTotalDenda()));
+            sb.append(String.format("%nTotal denda: %s", Format.rupiah(p.getTotalDenda())));
             UiUtil.info(this, sb.toString());
             muatCombo();
             muatDaftarPinjam();

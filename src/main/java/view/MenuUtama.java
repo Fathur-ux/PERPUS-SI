@@ -19,17 +19,20 @@ public class MenuUtama extends JFrame {
         JButton btnAnggota = new JButton("Data Anggota");
         JButton btnKoleksi = new JButton("Data Koleksi");
         JButton btnTransaksi = new JButton("Transaksi Peminjaman");
+        JButton btnLaporan = new JButton("Laporan");
         JButton btnKeluar = new JButton("Keluar");
 
         btnAnggota.addActionListener(e -> new FormAnggota().setVisible(true));
         btnKoleksi.addActionListener(e -> new FormKoleksi().setVisible(true));
         btnTransaksi.addActionListener(e -> new FormTransaksi(petugas).setVisible(true));
+        btnLaporan.addActionListener(e -> new FormLaporan().setVisible(true));
         btnKeluar.addActionListener(e -> System.exit(0));
 
         JPanel tombol = new JPanel(new GridLayout(0, 1, 8, 8));
         tombol.add(btnAnggota);
         tombol.add(btnKoleksi);
         tombol.add(btnTransaksi);
+        tombol.add(btnLaporan);
         tombol.add(btnKeluar);
 
         JPanel root = new JPanel(new BorderLayout(10, 10));
